@@ -14,3 +14,4 @@ Ouvrir le lien ci-dessus dans Safari. La progression (jetons, collection, cadeau
 
 ## À propos
 Monnaie virtuelle uniquement, sans achat, dépôt, retrait ni échange contre de l'argent réel.
+
