@@ -1,17 +1,27 @@
-# Pixel Fortune — Arcade Club
+# Pixel Fortune — Casino Arcade Pixel
 
-Jeu d'arcade web en une seule page, pensé pour Safari sur iPad et les navigateurs mobiles.
+Pixel Fortune est un casino arcade en pixel art, jouable dans le navigateur et adapte aux ecrans tactiles.
 
-## Publication GitHub Pages
-Le workflow `.github/workflows/deploy.yml` publie automatiquement `index.html` à chaque push sur `main`.
+## Jeux
 
-Dans GitHub, ouvrir **Settings → Pages**, puis choisir **GitHub Actions** comme source de build/deployment. Le site sera ensuite accessible à :
+- Machines a sous : trois rouleaux animes, lignes de paiement et symboles pixel.
+- Roulette europeenne : roue et bille animees, tableau de mises interactif.
+- Blackjack : distribution de cartes animee et actions du joueur.
+- Plinko : bille animee, obstacles et multiplicateurs.
 
-https://babassissi.github.io/Pixel-fortune/
+Les jeux utilisent exclusivement des jetons fictifs, sans achat, depot, retrait ni valeur monetaire. Le solde est partage entre les jeux et conserve localement sur l'appareil.
 
-## Jouer
-Ouvrir le lien ci-dessus dans Safari. La progression (jetons, collection, cadeau quotidien) est conservée localement dans le navigateur via localStorage.
+## Technologie
 
-## À propos
-Monnaie virtuelle uniquement, sans achat, dépôt, retrait ni échange contre de l'argent réel.
+JavaScript natif, Canvas 2D basse resolution, rendu pixel net, animations image par image et sons 8-bit generes avec Web Audio. Aucun bundler ni dependance externe necessaire.
 
+## Attribution et licence
+
+Le moteur de jeu et plusieurs scenes sont adaptes du projet open source **Casino by AI** de Lemelson :
+https://github.com/Lemelson/casino-by-ai
+
+Le code source d'origine est distribue sous licence MIT. La licence et l'avis de copyright d'origine sont conserves dans le fichier `LICENSE`. Pixel Fortune ajoute sa propre identite visuelle, son nom, son interface et son portefeuille de jetons.
+
+## Publication
+
+Le site est servi comme un site statique GitHub Pages. L'entree est `index.html` et les modules JavaScript sont charges depuis `src/`.
