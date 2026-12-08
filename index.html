@@ -6,7 +6,7 @@
 </style></head><body>
 <header class="top"><div class="logo">★ PIXEL FORTUNE<br><span style="font:15px VT323;color:#ff9bc1">LES ÎLES PERDUES · CHAPITRE 01</span></div><div class="wallet">✦ <span id="coins">100</span> JETONS</div></header>
 <main class="game-wrap"><div class="screen"><canvas id="game" width="480" height="270" aria-label="Monde d'aventure Pixel Fortune"></canvas>
-<div class="mobile-controls"><div class="move"><button id="left">◀</button><button id="right">▶</button></div><button class="jump" id="jump">SAUT</button></div></div>
+<div class="mobile-controls"><div class="move"><button id="left">◀</button><button id="right">▶</button></div><div style="display:flex;gap:6px"><button id="interact" class="jump">E</button><button class="jump" id="jump">SAUT</button></div></div></div>
 <div class="help"><span>◀ ▶ SE DÉPLACER · ESPACE POUR SAUTER</span><span id="status">EXPLORE LA VALLÉE DES ÉTOILES</span></div></main>
 <nav class="toolbar"><button class="active" data-tab="world">🌿 EXPLORATION</button><button data-tab="bag">🎒 SAC</button><button data-tab="quests">📜 QUÊTES</button><button data-tab="club">🎰 CLUB ARCADE</button></nav>
 <section class="panel"><h2 id="panel-title">UNE ÎLE PLEINE DE SECRETS</h2><div id="panel-body">Parcours les plateformes, ramasse les cristaux et rencontre les habitants. Le vieux club d'arcade se trouve plus loin, près du grand arbre.</div></section>
@@ -50,7 +50,7 @@ function setTab(t){document.querySelectorAll('[data-tab]').forEach(function(b){b
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
 window.addEventListener('keydown',function(e){if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=true;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=true;if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')keys.jump=true;if(e.code==='KeyE')interact()});
 window.addEventListener('keyup',function(e){if(e.code==='ArrowLeft'||e.code==='KeyA')keys.left=false;if(e.code==='ArrowRight'||e.code==='KeyD')keys.right=false;if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')keys.jump=false});
-function hold(id,key){var el=document.getElementById(id);el.addEventListener('pointerdown',function(e){e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){keys[key]=false})})}hold('left','left');hold('right','right');hold('jump','jump');
+function hold(id,key){var el=document.getElementById(id);el.addEventListener('pointerdown',function(e){e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){keys[key]=false})})}hold('left','left');hold('right','right');hold('jump','jump');document.getElementById('interact').addEventListener('pointerdown',function(e){e.preventDefault();interact()});
 canvas.addEventListener('pointerdown',function(e){var r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(y<40&&Math.abs(player.x-1680)<130)interact();else if(Math.abs(player.x-1680)<70)interact();else if(x>W-50&&y>H-55)interact()});
 canvas.addEventListener('dblclick',interact);
 save();loop();window.closeModal=closeModal;window.arcade=arcade;
